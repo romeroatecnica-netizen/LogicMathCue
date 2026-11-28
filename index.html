@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LogicMathCue — Mental Math, Logic Riddles &amp; Math Puzzle Challenge</title>
+    <meta
+      name="description"
+      content="Play fast mental math, logic riddles, and math puzzle rounds. Beat streaks and seconds, share a deterministic challenge link on WhatsApp, compare scores, and send a rematch."
+    />
+    <link rel="canonical" href="https://logicmathcue.bastelar.com/" />
+    <link rel="alternate" hreflang="x-default" href="https://logicmathcue.bastelar.com/" />
+    <link rel="alternate" hreflang="en" href="https://logicmathcue.bastelar.com/" />
+    <link rel="alternate" hreflang="es" href="https://logicmathcue.bastelar.com/?lang=es" />
+    <link rel="alternate" hreflang="fr" href="https://logicmathcue.bastelar.com/?lang=fr" />
+    <link rel="alternate" hreflang="de" href="https://logicmathcue.bastelar.com/?lang=de" />
+    <link rel="alternate" hreflang="pt" href="https://logicmathcue.bastelar.com/?lang=pt" />
+    <link rel="alternate" hreflang="ar" href="https://logicmathcue.bastelar.com/?lang=ar" />
+    <link rel="alternate" hreflang="hi" href="https://logicmathcue.bastelar.com/?lang=hi" />
+    <link rel="alternate" hreflang="ru" href="https://logicmathcue.bastelar.com/?lang=ru" />
+    <link rel="alternate" hreflang="zh" href="https://logicmathcue.bastelar.com/?lang=zh" />
+    <link rel="alternate" hreflang="ja" href="https://logicmathcue.bastelar.com/?lang=ja" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="LogicMathCue" />
+    <meta property="og:url" content="https://logicmathcue.bastelar.com/" />
+    <meta property="og:title" content="LogicMathCue — Mental Math, Logic Riddles &amp; Math Puzzle Challenge" />
+    <meta
+      property="og:description"
+      content="Challenge friends on WhatsApp with identical deterministic mental math, logic riddle, and math puzzle rounds. Compare points, accuracy, and seconds with instant rematch."
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="LogicMathCue — Mental Math, Logic Riddles &amp; Math Puzzle Challenge" />
+    <meta
+      name="twitter:description"
+      content="Beat your friend's score and seconds on identical mental math, logic riddle, and math puzzle rounds encoded directly in the share link."
+    />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <script id="logicmathcue-jsonld" type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebApplication",
+            "name": "LogicMathCue",
+            "url": "https://logicmathcue.bastelar.com/",
+            "applicationCategory": "GameApplication",
+            "operatingSystem": "All",
+            "inLanguage": "en",
+            "description": "100% client-side mental math, logic riddle, and math puzzle challenge game with URL-encoded deterministic rounds for WhatsApp challenges and rematches.",
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "EUR"
+            }
+          },
+          {
+            "@type": "HowTo",
+            "name": "How to play and send a WhatsApp math and logic challenge",
+            "step": [
+              {
+                "@type": "HowToStep",
+                "name": "Choose mode, difficulty, and round length",
+                "text": "Select Mixed All, Mental Math, Logic Riddles, or Math Puzzles in Standard or Challenge difficulty for 6, 8, or 10 challenges."
+              },
+              {
+                "@type": "HowToStep",
+                "name": "Solve with visual SVG cues and build a streak",
+                "text": "Inspect the LogicMathSvg diagram, use an optional hint if needed, and answer accurately to chain streak bonuses while the timer runs."
+              },
+              {
+                "@type": "HowToStep",
+                "name": "Share on WhatsApp and compare scores",
+                "text": "Send the encoded challenge link via WhatsApp so your rival plays the exact same questions, compares points, accuracy, and seconds, and sends a rematch."
+              }
+            ]
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "How does the WhatsApp challenge link let my friend play the exact same round?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "LogicMathCue encodes the round seed, mode, difficulty, length, and your final score, accuracy, and seconds directly in the URL parameter using a deterministic generator, requiring no backend or account."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Are scores and notes stored privately?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. Personal records, streaks, challenge history, and notes remain 100% local in your browser's localStorage and can be exported or imported as JSON."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body class="bg-[#F8FAFC] text-slate-900 antialiased selection:bg-indigo-100 selection:text-indigo-900">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
