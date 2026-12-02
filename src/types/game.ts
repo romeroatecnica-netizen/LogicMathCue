@@ -14,6 +14,7 @@ export type GameMode = 'mixed' | 'mental' | 'logic' | 'puzzle';
 export type Difficulty = 'standard' | 'challenge';
 export type RoundLength = 6 | 8 | 10;
 export type ChallengeCategory = 'mental' | 'logic' | 'puzzle';
+export type PageRoute = 'home' | 'about' | 'privacy' | 'cookies' | 'legal' | 'contact';
 
 export type SvgDiagramSpec =
   | {

@@ -1,4 +1,4 @@
-import type { LangCode } from '../types/game';
+import type { LangCode, PageRoute } from '../types/game';
 
 export const CANONICAL_ORIGIN = 'https://logicmathcue.bastelar.com';
 
@@ -32,11 +32,16 @@ export function getLanguageMeta(code: LangCode): LanguageMeta {
   return SUPPORTED_LANGUAGES.find((item) => item.code === code) ?? SUPPORTED_LANGUAGES[0];
 }
 
-export function getCanonicalUrl(lang: LangCode): string {
-  if (lang === 'en') {
-    return `${CANONICAL_ORIGIN}/`;
+export function getCanonicalUrl(lang: LangCode, page: PageRoute = 'home'): string {
+  const params = new URLSearchParams();
+  if (lang !== 'en') {
+    params.set('lang', lang);
   }
-  return `${CANONICAL_ORIGIN}/?lang=${lang}`;
+  if (page !== 'home') {
+    params.set('page', page);
+  }
+  const qs = params.toString();
+  return qs ? `${CANONICAL_ORIGIN}/?${qs}` : `${CANONICAL_ORIGIN}/`;
 }
 
 export function detectInitialLanguage(): LangCode {
@@ -103,27 +108,28 @@ function upsertLink(rel: string, href: string, hreflang?: string) {
   el.setAttribute('href', href);
 }
 
-export function applySeoToDocument(lang: LangCode, seo: SeoPayload) {
+export function applySeoToDocument(lang: LangCode, seo: SeoPayload, page: PageRoute = 'home', pageTitleOverride?: string) {
   if (typeof document === 'undefined') return;
 
   const meta = getLanguageMeta(lang);
-  const canonicalUrl = getCanonicalUrl(lang);
+  const canonicalUrl = getCanonicalUrl(lang, page);
+  const resolvedTitle = pageTitleOverride ? `${pageTitleOverride} — LogicMathCue` : seo.title;
 
   document.documentElement.lang = meta.code;
   document.documentElement.dir = meta.dir;
-  document.title = seo.title;
+  document.title = resolvedTitle;
 
   upsertMeta('meta[name="description"]', 'name', 'description', seo.description);
   upsertMeta('meta[property="og:url"]', 'property', 'og:url', canonicalUrl);
-  upsertMeta('meta[property="og:title"]', 'property', 'og:title', seo.ogTitle);
+  upsertMeta('meta[property="og:title"]', 'property', 'og:title', resolvedTitle);
   upsertMeta('meta[property="og:description"]', 'property', 'og:description', seo.ogDescription);
-  upsertMeta('meta[name="twitter:title"]', 'name', 'twitter:title', seo.ogTitle);
+  upsertMeta('meta[name="twitter:title"]', 'name', 'twitter:title', resolvedTitle);
   upsertMeta('meta[name="twitter:description"]', 'name', 'twitter:description', seo.ogDescription);
 
   upsertLink('canonical', canonicalUrl);
-  upsertLink('alternate', `${CANONICAL_ORIGIN}/`, 'x-default');
+  upsertLink('alternate', getCanonicalUrl('en', page), 'x-default');
   for (const item of SUPPORTED_LANGUAGES) {
-    upsertLink('alternate', getCanonicalUrl(item.code), item.hreflang);
+    upsertLink('alternate', getCanonicalUrl(item.code, page), item.hreflang);
   }
 
   const jsonLd = {
